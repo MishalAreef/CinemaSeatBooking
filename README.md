@@ -1,86 +1,47 @@
-# OVO Cinema Booking System
+# OVO Cinema Booking System (v2 — Modernized Full-Stack)
 
-![Cinema](https://user-images.githubusercontent.com/53239920/83960759-0c7d9c80-a8bf-11ea-9a74-290a2e6e8dab.jpg)
+A modernized self-service cinema seat booking platform rebuilt with **Node.js (Express)**, **built-in SQLite**, **salted `scrypt` authentication**, **custom 60fps Lottie animations**, and an **Apple-inspired dark cinema UI**.
 
+*(The original 2020 C# / .NET Framework 4.6.1 WinForms project remains archived in `WindowsFormsApp2/`.)*
 
----
+## Features
 
+### Customer
+- Register & Sign In (secure `scrypt` password hashing & HTTP-only signed sessions)
+- Browse **Now Showing** & **Upcoming Movies**
+- Watch official HD **YouTube Trailers** directly inside the app (no Adobe Flash or IE required)
+- Interactive 48-seat hall map with **real persistent SQLite seat locking**
+- Pre-order concessions, apply promo/discount codes (`OVO5`, `OVO15`, `OVO20`), and receive an instant **Digital Ticket Pass** with Lottie confirmation
+- View **My Tickets**, Concessions Menu, Active Promotions, and House Rules
 
-## Description
+### Cashier Portal
+- Add, toggle stock, and delete Concession **Menu Items**
+- Manage **Customer Restrictions** and global box-office **Settings** (booking toggle, max seats, service fee, announcement notice)
+- Publish & manage **Rules and Regulations**
+- Publish & manage **Advertisements**
+- Switch movies between **Now Showing** and **Upcoming**
+- View live **Customer Bills & Bookings**
 
-This is an Self-Service Cinema Booking System for Windows, which was made as a final project for a university. 
+### Admin Portal
+- Live KPI Dashboard (Revenue, Tickets Sold, Bookings, Movies, Staff, Customers)
+- Add & manage **Movie Details, Showtimes, and YouTube Trailers**
+- Add, update roles, and manage **Staff accounts (Admin / Cashier)**
+- View registered **Customers**
 
-#### Technologies
+## Quick Start
 
-- C#
-- SQL Server 2014
+Requires **Node.js 22+**.
 
-# Features
+```bash
+npm install
+npm start
+```
 
-#### Admin
-- Add Movie Details
-- Add Trailers
-- Add a Staff ( Cashier / Admin )
-- Update Staff
+Open http://127.0.0.1:3050
 
-#### Cashier
-- Add Items in Menu
-- Restrictions to Customers / Settings
-- Add Rules and Regulations
-- Add Advertisements
-
-#### Customers 
-- Login / Register
-- Book a movie
-- View Trailers
-- View Upcoming Movies
-
-## How To Use
-
-#### Installation
-
-    - Clone Project
-    - Create a Database called Big Error in SQL Server
-    - Import the Database
-    - Open Project in Visual Studio
-    - Configure DBconnection.cs
-    - Connect to Database
-    - To Create an Admin Check the default admin password in Staff Table and Login First
-    
- ## IMPORTANT
- * IF YOU CANNOT VIEW TRAILERS YOU MIGHT HAVE TO INSTALL ADOBE FLASH THROUGH PLUGINS
- 
-
-
-## License
-
-MIT License
-
-Copyright (c) [2017] [James Q Quick]
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-## Contact Info
-
-- Twitter - [@MishalAreef1](https://twitter.com/MishalAreef1)
-- Facebook - [MishalAreef](https://www.facebook.com/AlexiMish)
-- Instagram - [@MishalAreef](https://www.instagram.com/mishal.areef)
-- Email - (mishalareef@gmail.com)
-
-
+### Seeded Demo Accounts
+| Role | Username | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin` | `Admin@2026` |
+| **Cashier** | `cashier` | `Cashier@2026` |
+| **Customer** | `customer` | `Customer@2026` |

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <title>OVO Cinema — Self-Service Seat Booking</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/cinema.css" />
+  </head>
+  <body>
+    <!-- Frosted Apple-Style 52px Global Nav -->
+    <header class="ovo-nav">
+      <div class="ovo-wrap ovo-nav-inner">
+        <a href="#discover" class="ovo-brand" data-view-link="discover">
+          <span class="ovo-mark" aria-hidden="true">OVO</span>
+          <span class="ovo-brand-label">OVO Cinema</span>
+        </a>
+
+        <nav class="ovo-links" id="nav-links" aria-label="Primary navigation">
+          <button type="button" class="ovo-nav-btn active" data-view="discover">Discover</button>
+          <button type="button" class="ovo-nav-btn" data-view="upcoming">Upcoming</button>
+          <button type="button" class="ovo-nav-btn" data-view="menu">Concessions</button>
+          <button type="button" class="ovo-nav-btn" data-view="tickets" id="nav-tickets" hidden>My Tickets</button>
+          <button type="button" class="ovo-nav-btn" data-view="cashier" id="nav-cashier" hidden>Cashier</button>
+          <button type="button" class="ovo-nav-btn" data-view="admin" id="nav-admin" hidden>Admin</button>
+        </nav>
+
+        <div class="ovo-auth-bar" id="auth-bar">
+          <button type="button" class="pill-btn pill-primary pill-sm" id="btn-open-auth">Sign In</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Notice Strip (Editable by Cashier) -->
+    <div class="ovo-notice-bar" id="notice-bar" hidden>
+      <div class="ovo-wrap ovo-notice-inner">
+        <span class="notice-dot" aria-hidden="true"></span>
+        <span id="notice-text"></span>
+      </div>
+    </div>
+
+    <main id="app-main">
+      <!-- ==================== VIEW: DISCOVER (CUSTOMER HOME) ==================== -->
+      <div class="view-pane active" id="view-discover">
+        <!-- Hero Band -->
+        <section class="ovo-hero">
+          <div class="ovo-wrap ovo-hero-inner">
+            <p class="eyebrow">OVO Cinema · Self-Service Kiosk &amp; Web</p>
+            <h1 class="display-xl">
+              Cinema, reimagined.<br />
+              <span class="silver-grad">Every seat at your fingertips.</span>
+            </h1>
+            <p class="hero-sub">
+              Explore what's playing in Dolby Atmos halls, preview trailers in HD,
+              reserve your exact seats, and pre-order fresh snacks in seconds.
+            </p>
+            <div class="cta-row">
+              <a href="#now-showing-anchor" class="pill-btn pill-primary">Book Seats Now</a>
+              <button type="button" class="chevron-btn" data-view="upcoming">
+                Upcoming Movies <span aria-hidden="true">›</span>
+              </button>
+            </div>
+
+            <div class="hero-stage">
+              <div class="stage-top">
+                <span>HALL 1 — HALL 3 · 4K LASER</span>
+                <span>INSTANT DIGITAL PASS</span>
+              </div>
+              <div class="stage-center">
+                <div
+                  class="lottie-slot lottie-reel"
+                  data-lottie="/animations/cinema-reel.json"
+                  role="img"
+                  aria-label="Spinning 35mm cinema reel animation"
+                ></div>
+              </div>
+              <div class="stage-metrics">
+                <div><strong id="stat-showing">0</strong><span>Now Showing</span></div>
+                <div><strong id="stat-upcoming">0</strong><span>Coming Soon</span></div>
+                <div><strong>48 Seats</strong><span>Per Auditorium</span></div>
+                <div><strong>MVR</strong><span>Card · Cash · BML</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cashier Advertisements Band -->
+        <section class="ovo-band ovo-band-tight" id="ads-section" hidden>
+          <div class="ovo-wrap">
+            <div class="ads-grid" id="ads-grid"></div>
+          </div>
+        </section>
+
+        <!-- Now Showing Band -->
+        <section class="ovo-band" id="now-showing-anchor">
+          <div class="ovo-wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Now Showing</p>
+                <h2 class="display-lg">Playing today at OVO.</h2>
+              </div>
+              <p class="section-sub">Pick a showtime to open the live interactive seat map.</p>
+            </div>
+            <div class="movie-grid" id="now-showing-grid"></div>
+          </div>
+        </section>
+
+        <!-- Rules & Regulations Band -->
+        <section class="ovo-band ovo-band-surface">
+          <div class="ovo-wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">House Guidelines</p>
+                <h2 class="display-lg">Rules &amp; regulations.</h2>
+              </div>
+              <p class="section-sub">Managed by our theatre staff to keep every screening spotless.</p>
+            </div>
+            <div class="rules-grid" id="rules-grid"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: UPCOMING MOVIES ==================== -->
+      <div class="view-pane" id="view-upcoming">
+        <section class="ovo-band">
+          <div class="ovo-wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Coming Soon</p>
+                <h2 class="display-lg">Upcoming movies &amp; trailers.</h2>
+              </div>
+              <p class="section-sub">Watch official HD trailers right here—no plugins required.</p>
+            </div>
+            <div class="movie-grid" id="upcoming-grid"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: CONCESSIONS MENU ==================== -->
+      <div class="view-pane" id="view-menu">
+        <section class="ovo-band">
+          <div class="ovo-wrap">
+            <div class="spotlight-banner">
+              <div class="spotlight-lottie">
+                <div
+                  class="lottie-slot lottie-popcorn"
+                  data-lottie="/animations/concessions-pulse.json"
+                  role="img"
+                  aria-label="Concessions lounge animation"
+                ></div>
+              </div>
+              <div>
+                <p class="eyebrow">OVO Lounge</p>
+                <h2 class="display-lg">Fresh concessions menu.</h2>
+                <p class="section-sub" style="margin-top:12px">
+                  Pre-order popcorn, nachos, and chilled beverages right inside your seat booking flow.
+                </p>
+              </div>
+            </div>
+
+            <div class="menu-grid" id="public-menu-grid"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: MY TICKETS (CUSTOMER) ==================== -->
+      <div class="view-pane" id="view-tickets">
+        <section class="ovo-band">
+          <div class="ovo-wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Digital Wallet</p>
+                <h2 class="display-lg">My booked tickets.</h2>
+              </div>
+              <button type="button" class="pill-btn pill-primary pill-sm" data-view="discover">Book Another Movie</button>
+            </div>
+            <div class="tickets-list" id="my-tickets-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: CASHIER PORTAL ==================== -->
+      <div class="view-pane" id="view-cashier">
+        <section class="ovo-band">
+          <div class="ovo-wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Box Office Operations</p>
+                <h2 class="display-lg">Cashier Portal.</h2>
+              </div>
+              <div class="segmented-bar" id="cashier-tabs">
+                <button type="button" class="seg-btn active" data-ctab="menu">Menu</button>
+                <button type="button" class="seg-btn" data-ctab="settings">Settings &amp; Restrictions</button>
+                <button type="button" class="seg-btn" data-ctab="rules">Rules</button>
+                <button type="button" class="seg-btn" data-ctab="ads">Ads</button>
+                <button type="button" class="seg-btn" data-ctab="showing">Now Showing</button>
+                <button type="button" class="seg-btn" data-ctab="bills">Bills</button>
+              </div>
+            </div>
+            <div id="cashier-content"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ==================== VIEW: ADMIN PORTAL ==================== -->
+      <div class="view-pane" id="view-admin">
+        <section class="ovo-band">
+          <div class="ovo-wrap">
+            <div class="section-head">
+              <div>
+                <p class="eyebrow">Executive Control</p>
+                <h2 class="display-lg">Admin Portal.</h2>
+              </div>
+              <div class="segmented-bar" id="admin-tabs">
+                <button type="button" class="seg-btn active" data-atab="movies">Movies &amp; Trailers</button>
+                <button type="button" class="seg-btn" data-atab="staff">Staff</button>
+                <button type="button" class="seg-btn" data-atab="customers">Customers</button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="admin-kpis"></div>
+            <div id="admin-content"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ==================== MODAL: INTERACTIVE SEAT BOOKING ==================== -->
+    <div class="modal-backdrop" id="booking-modal" hidden>
+      <div class="modal-sheet modal-wide" role="dialog" aria-modal="true" aria-labelledby="booking-movie-title">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow" id="booking-hall-label">Hall 1</span>
+            <h2 id="booking-movie-title">Select Your Seats</h2>
+          </div>
+          <button type="button" class="icon-close" data-close-modal="booking-modal" aria-label="Close">✕</button>
+        </div>
+
+        <div class="modal-body" id="booking-stage-body">
+          <div class="booking-layout">
+            <!-- Left: Screen & Interactive Seat Map -->
+            <div class="seat-panel">
+              <div class="showtime-pills" id="booking-showtimes"></div>
+
+              <div class="cinema-screen" aria-hidden="true">
+                <div class="screen-arc"></div>
+                <span>SCREEN</span>
+              </div>
+
+              <div class="seat-grid" id="seat-grid"></div>
+
+              <div class="seat-legend">
+                <span><i class="swatch avail"></i> Available</span>
+                <span><i class="swatch sel"></i> Selected</span>
+                <span><i class="swatch taken"></i> Booked</span>
+              </div>
+            </div>
+
+            <!-- Right: Checkout Summary, Snacks & Discount -->
+            <form class="checkout-panel" id="booking-form">
+              <div class="summary-block">
+                <span class="field-label">Selected Seats</span>
+                <div class="selected-seats-readout" id="selected-seats-readout">None selected</div>
+              </div>
+
+              <div class="summary-block">
+                <span class="field-label">Add Concessions (Optional)</span>
+                <div class="snack-pickers" id="booking-snacks"></div>
+              </div>
+
+              <div class="summary-block">
+                <label class="field-label" for="discount-input">Promo / Discount Code</label>
+                <div class="inline-field">
+                  <input id="discount-input" class="ovo-input" placeholder="e.g. OVO15" />
+                  <button type="button" class="pill-btn pill-ghost pill-sm" id="btn-apply-discount">Apply</button>
+                </div>
+                <small class="field-hint" id="discount-status"></small>
+              </div>
+
+              <div class="two-col">
+                <div>
+                  <label class="field-label" for="book-name">Your Name *</label>
+                  <input id="book-name" class="ovo-input" required placeholder="Full name" />
+                </div>
+                <div>
+                  <label class="field-label" for="book-phone">Phone *</label>
+                  <input id="book-phone" class="ovo-input" required placeholder="777xxxx" />
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="book-payment">Payment Method *</label>
+                <select id="book-payment" class="ovo-input">
+                  <option value="Card">Debit / Credit Card</option>
+                  <option value="BML Transfer">BML Transfer</option>
+                  <option value="Cash">Cash at Box Office</option>
+                </select>
+              </div>
+
+              <div class="price-breakdown" id="price-breakdown"></div>
+
+              <button type="submit" class="pill-btn pill-primary pill-full" id="btn-confirm-booking">
+                Confirm Booking
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Digital Pass Confirmation (shown after booking) -->
+        <div class="modal-body" id="booking-success-body" hidden></div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: HD YOUTUBE TRAILER ==================== -->
+    <div class="modal-backdrop" id="trailer-modal" hidden>
+      <div class="modal-sheet modal-trailer" role="dialog" aria-modal="true" aria-labelledby="trailer-title">
+        <div class="modal-head">
+          <div>
+            <span class="eyebrow">Official Trailer</span>
+            <h2 id="trailer-title">Trailer</h2>
+          </div>
+          <button type="button" class="icon-close" data-close-modal="trailer-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="trailer-frame-wrap" id="trailer-frame-wrap"></div>
+          <p class="trailer-meta" id="trailer-meta"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: AUTH (LOGIN / REGISTER) ==================== -->
+    <div class="modal-backdrop" id="auth-modal" hidden>
+      <div class="modal-sheet modal-narrow" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-head">
+          <h2 id="auth-modal-title">Sign In to OVO Cinema</h2>
+          <button type="button" class="icon-close" data-close-modal="auth-modal" aria-label="Close">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="segmented-bar" style="width:100%;margin-bottom:20px" id="auth-mode-tabs">
+            <button type="button" class="seg-btn active" style="flex:1" data-authmode="login">Sign In</button>
+            <button type="button" class="seg-btn" style="flex:1" data-authmode="register">Register</button>
+          </div>
+
+          <form id="login-form" class="form-stack">
+            <div>
+              <label class="field-label" for="login-id">Username, Email, or Phone</label>
+              <input id="login-id" class="ovo-input" required placeholder="admin, cashier, or customer" />
+            </div>
+            <div>
+              <label class="field-label" for="login-pw">Password</label>
+              <input id="login-pw" type="password" class="ovo-input" required placeholder="••••••••" />
+            </div>
+            <button type="submit" class="pill-btn pill-primary pill-full">Sign In</button>
+
+            <div class="demo-box">
+              <span class="field-label">Quick Demo Accounts</span>
+              <div class="demo-pills">
+                <button type="button" class="demo-chip" data-demo="admin">Admin</button>
+                <button type="button" class="demo-chip" data-demo="cashier">Cashier</button>
+                <button type="button" class="demo-chip" data-demo="customer">Customer</button>
+              </div>
+            </div>
+          </form>
+
+          <form id="register-form" class="form-stack" hidden>
+            <div>
+              <label class="field-label" for="reg-name">Full Name *</label>
+              <input id="reg-name" class="ovo-input" required placeholder="Your name" />
+            </div>
+            <div class="two-col">
+              <div>
+                <label class="field-label" for="reg-phone">Phone *</label>
+                <input id="reg-phone" class="ovo-input" required placeholder="777xxxx" />
+              </div>
+              <div>
+                <label class="field-label" for="reg-username">Username *</label>
+                <input id="reg-username" class="ovo-input" required placeholder="username" />
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="reg-email">Email</label>
+              <input id="reg-email" type="email" class="ovo-input" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label class="field-label" for="reg-pw">Password (min 6 chars) *</label>
+              <input id="reg-pw" type="password" class="ovo-input" required minlength="6" placeholder="••••••••" />
+            </div>
+            <button type="submit" class="pill-btn pill-primary pill-full">Create Customer Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+    <footer class="ovo-footer">
+      <div class="ovo-wrap ovo-footer-inner">
+        <span>Copyright © 2026 OVO Cinema Booking System.</span>
+        <span>Node.js · SQLite · Lottie · Self-Service Cinema Platform</span>
+      </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>

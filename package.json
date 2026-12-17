@@ -1,0 +1,13 @@
+{
+  "name": "ovo-cinema-booking-system",
+  "version": "2.0.0",
+  "description": "Modernized OVO Cinema Self-Service Seat Booking System with Express, SQLite, Role-Based Portals, and Lottie Animations",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
