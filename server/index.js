@@ -597,6 +597,15 @@ app.get("/api/admin/overview", requireRole("admin"), (_req, res) => {
   const seatsCount = db
     .prepare("SELECT COUNT(*) AS c FROM booked_seats")
     .get().c;
+  // Include full bookings list so Admin can inspect & manage every customer reservation directly
+  const bookings = db
+    .prepare("SELECT * FROM bookings ORDER BY id DESC LIMIT 200")
+    .all()
+    .map((b) => ({
+      ...b,
+      seats: JSON.parse(b.seats_json || "[]"),
+      snacks: JSON.parse(b.snacks_json || "[]"),
+    }));
 
   res.json({
     stats: {
@@ -610,7 +619,14 @@ app.get("/api/admin/overview", requireRole("admin"), (_req, res) => {
     movies,
     staff,
     customers,
+    bookings,
   });
+});
+
+// Cancel a booking and release its locked seats via ON DELETE CASCADE on booked_seats
+app.delete("/api/admin/bookings/:id", requireRole("admin"), (req, res) => {
+  db.prepare("DELETE FROM bookings WHERE id = ?").run(Number(req.params.id));
+  res.json({ ok: true });
 });
 
 app.post("/api/admin/movies", requireRole("admin"), (req, res) => {

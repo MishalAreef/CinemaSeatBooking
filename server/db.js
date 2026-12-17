@@ -70,7 +70,8 @@ db.exec(`
     user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
     customer_name TEXT NOT NULL,
     customer_phone TEXT NOT NULL,
-    showtime_id INTEGER NOT NULL REFERENCES showtimes(id) ON DELETE CASCADE,
+    -- ON DELETE SET NULL preserves historical billing receipts even if a movie/showtime is removed later
+    showtime_id INTEGER REFERENCES showtimes(id) ON DELETE SET NULL,
     movie_title TEXT NOT NULL,
     hall_no INTEGER NOT NULL,
     show_time TEXT NOT NULL,

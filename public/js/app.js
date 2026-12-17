@@ -6,7 +6,7 @@
     home: { nowShowing: [], upcoming: [], menu: [], rules: [], ads: [], settings: {} },
     activeView: "discover",
     cashierTab: "menu",
-    adminTab: "movies",
+    adminTab: "bookings",
     cashierData: null,
     adminData: null,
     booking: {
@@ -647,7 +647,39 @@
     const host = document.getElementById("admin-content");
     if (!d) return;
 
-    if (state.adminTab === "movies") {
+    if (state.adminTab === "bookings") {
+      // Show all customer bookings directly in Admin Portal with seats, snacks, promo, and cancel/release control
+      host.innerHTML = `
+        <div class="panel-card data-table-wrap">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px">
+            <h3 style="margin:0">All Customer Bookings</h3>
+            <button type="button" class="pill-btn pill-ghost pill-sm" id="btn-refresh-admin">Refresh</button>
+          </div>
+          ${
+            d.bookings.length
+              ? `<table class="data-table">
+              <thead><tr><th>Ref</th><th>Customer</th><th>Movie &amp; Hall</th><th>Seats</th><th>Snacks</th><th>Payment</th><th>Total</th><th></th></tr></thead>
+              <tbody>
+                ${d.bookings
+                  .map(
+                    (b) => `<tr>
+                  <td><code>${esc(b.reference)}</code></td>
+                  <td><strong>${esc(b.customer_name)}</strong><div style="font-size:11px;color:var(--text-muted)">${esc(b.customer_phone)}</div></td>
+                  <td><strong>${esc(b.movie_title)}</strong><div style="font-size:11px;color:var(--text-muted)">Hall ${b.hall_no} · ${esc(b.show_time)}</div></td>
+                  <td><code>${esc(b.seats.join(", "))}</code></td>
+                  <td style="font-size:12px;color:var(--text-secondary)">${b.snacks.length ? b.snacks.map((s) => `${s.qty}× ${esc(s.name)}`).join(", ") : "—"}</td>
+                  <td>${esc(b.payment_method)}${b.discount_code ? `<div style="font-size:11px;color:var(--green)">${esc(b.discount_code)} (-${b.discount_percent}%)</div>` : ""}</td>
+                  <td><strong>MVR ${Number(b.total).toFixed(2)}</strong></td>
+                  <td><button class="pill-btn pill-danger pill-sm" data-cancel-booking="${b.id}">Cancel</button></td>
+                </tr>`
+                  )
+                  .join("")}
+              </tbody>
+            </table>`
+              : '<p class="section-sub">No bookings recorded yet.</p>'
+          }
+        </div>`;
+    } else if (state.adminTab === "movies") {
       host.innerHTML = `
         <div class="portal-grid">
           <form class="panel-card form-stack" id="form-admin-movie">
@@ -951,6 +983,15 @@
         });
         await loadAdminPortal();
         toast("Staff role updated.");
+      } else if (e.target.closest("#btn-refresh-admin")) {
+        await loadAdminPortal();
+        toast("Bookings refreshed.");
+      } else if (e.target.closest("[data-cancel-booking]")) {
+        await api(`/api/admin/bookings/${e.target.closest("[data-cancel-booking]").dataset.cancelBooking}`, {
+          method: "DELETE",
+        });
+        await loadAdminPortal();
+        toast("Booking cancelled and seats released.");
       } else if (e.target.closest("[data-del-staff]")) {
         await api(`/api/admin/staff/${e.target.closest("[data-del-staff]").dataset.delStaff}`, {
           method: "DELETE",
