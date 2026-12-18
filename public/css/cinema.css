@@ -829,6 +829,7 @@ button {
 .modal-body {
   padding: 24px 26px 28px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .booking-layout {
@@ -838,110 +839,220 @@ button {
   align-items: start;
 }
 
+.booking-layout > * {
+  min-width: 0;
+}
+
 .seat-panel {
-  padding: 22px;
-  border-radius: 20px;
-  background: #0b0b0d;
+  padding: 24px 22px 22px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 50% 0%, #15171d 0%, #0a0a0c 62%);
   border: 1px solid var(--border);
+}
+
+.seat-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
 .showtime-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 22px;
+}
+
+.auditorium-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
 }
 
 .cinema-screen {
   text-align: center;
-  margin-bottom: 24px;
+  margin: 0 auto 24px;
+  max-width: 440px;
 }
 
-.screen-arc {
-  height: 6px;
-  width: 84%;
-  margin: 0 auto 8px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, var(--blue-bright), transparent);
-  box-shadow: 0 8px 24px rgba(41, 151, 255, 0.45);
+.screen-curve {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 .cinema-screen span {
+  display: block;
+  margin-top: 2px;
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.28em;
+  font-size: 9.5px;
+  letter-spacing: 0.34em;
   color: var(--text-muted);
 }
 
-.seat-grid {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 8px;
-  max-width: 420px;
+/* TGV-inspired Auditorium Rows (Row Label | 2 Seats | Aisle | 4 Seats | Aisle | 2 Seats | Row Label) */
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 452px;
   margin-inline: auto;
 }
 
-.seat-btn {
-  aspect-ratio: 1;
-  border-radius: 9px 9px 5px 5px;
-  background: #1d1e23;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+.seat-row {
+  display: grid;
+  grid-template-columns: 18px repeat(2, 1fr) 16px repeat(4, 1fr) 16px repeat(2, 1fr) 18px;
+  align-items: center;
+  gap: 6px;
+}
+
+.row-label {
   font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--text-secondary);
-  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-align: center;
+  user-select: none;
+}
+
+.seat-aisle {
+  display: block;
+  height: 1px;
+}
+
+.seat-btn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+  border-radius: 8px;
+  color: rgba(245, 245, 247, 0.44);
+  transition:
+    transform 0.16s ease,
+    color 0.16s ease,
+    filter 0.16s ease;
+}
+
+.seat-btn svg {
+  width: 30px;
+  height: 28px;
+  display: block;
+}
+
+.seat-btn .seat-fill {
+  fill: rgba(255, 255, 255, 0.04);
+  transition: fill 0.16s ease;
+}
+
+.seat-btn .seat-num {
+  position: absolute;
+  top: 7px;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgba(245, 245, 247, 0.65);
+  pointer-events: none;
 }
 
 .seat-btn:hover:not(:disabled) {
-  transform: scale(1.06);
-  border-color: var(--blue-bright);
-  color: #ffffff;
+  transform: translateY(-2px);
+  color: rgba(245, 245, 247, 0.92);
+}
+
+.seat-btn:hover:not(:disabled) .seat-fill {
+  fill: rgba(41, 151, 255, 0.14);
 }
 
 .seat-btn.selected {
-  background: var(--blue);
-  border-color: var(--blue-bright);
+  color: var(--blue-bright);
+  filter: drop-shadow(0 4px 12px rgba(41, 151, 255, 0.35));
+}
+
+.seat-btn.selected .seat-fill {
+  fill: var(--blue);
+}
+
+.seat-btn.selected .seat-num {
   color: #ffffff;
-  font-weight: 700;
 }
 
 .seat-btn.booked,
 .seat-btn:disabled {
-  background: rgba(229, 9, 20, 0.18);
-  border-color: rgba(229, 9, 20, 0.35);
-  color: rgba(255, 130, 136, 0.55);
+  color: rgba(255, 255, 255, 0.18);
   cursor: not-allowed;
+}
+
+.seat-btn.booked .seat-fill {
+  fill: rgba(255, 255, 255, 0.08);
 }
 
 .seat-legend {
   display: flex;
   justify-content: center;
-  gap: 20px;
-  margin-top: 22px;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
   font-size: 12px;
   color: var(--text-secondary);
 }
 
-.swatch {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 4px;
-  vertical-align: middle;
-  margin-right: 6px;
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
 }
 
-.swatch.avail {
-  background: #1d1e23;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+.legend-seat {
+  width: 20px;
+  height: 19px;
+  display: block;
 }
 
-.swatch.sel {
-  background: var(--blue);
+.legend-seat.avail {
+  color: rgba(245, 245, 247, 0.55);
 }
 
-.swatch.taken {
-  background: rgba(229, 9, 20, 0.35);
+.legend-seat.sel {
+  color: var(--blue-bright);
+}
+
+.legend-seat.taken {
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.seat-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(41, 151, 255, 0.15);
+  border: 1px solid rgba(41, 151, 255, 0.36);
+  color: #cfe6ff;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.seat-chip:hover {
+  background: rgba(229, 9, 20, 0.2);
+  border-color: rgba(229, 9, 20, 0.45);
+  color: #ffd0d3;
 }
 
 /* Form Elements */
@@ -1246,7 +1357,34 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .seat-grid {
-    gap: 5px;
+  .modal-backdrop {
+    padding: 10px;
+  }
+
+  .modal-head {
+    padding: 16px 18px;
+  }
+
+  .modal-body {
+    padding: 16px 14px 22px;
+  }
+
+  .seat-panel {
+    padding: 16px 10px;
+  }
+
+  .seat-row {
+    grid-template-columns: 14px repeat(2, 1fr) 8px repeat(4, 1fr) 8px repeat(2, 1fr) 14px;
+    gap: 3px;
+  }
+
+  .seat-btn svg {
+    width: 24px;
+    height: 22px;
+  }
+
+  .seat-btn .seat-num {
+    top: 5px;
+    font-size: 7.5px;
   }
 }

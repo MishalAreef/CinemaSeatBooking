@@ -342,27 +342,76 @@
     renderPriceBreakdown();
   }
 
-  // Render interactive 6x8 auditorium grid synced against real SQLite booked_seats rows
+  // Minimal TGV-style contoured cinema armchair SVG icon (supports available, selected, and sold states)
+  function seatButtonHtml(code, isTaken, isSel) {
+    const stateLabel = isTaken ? "Sold" : isSel ? "Selected" : "Available";
+    return `
+      <button
+        type="button"
+        class="seat-btn ${isTaken ? "booked" : isSel ? "selected" : ""}"
+        data-seat="${code}"
+        aria-label="Seat ${code} — ${stateLabel}"
+        aria-pressed="${isSel ? "true" : "false"}"
+        title="Seat ${code} (${stateLabel})"
+        ${isTaken ? "disabled" : ""}
+      >
+        <svg viewBox="0 0 32 30" fill="none" aria-hidden="true">
+          <path class="seat-fill" d="M7 10.5C7 7.5 9.5 5 12.5 5H19.5C22.5 5 25 7.5 25 10.5V19H7V10.5Z" stroke="currentColor" stroke-width="1.65"/>
+          <path class="seat-fill" d="M4.5 14C4.5 12.6 5.6 11.5 7 11.5V21H25V11.5C26.4 11.5 27.5 12.6 27.5 14V21.5C27.5 23.4 25.9 25 24 25H8C6.1 25 4.5 23.4 4.5 21.5V14Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+          ${isTaken ? '<path d="M13 10.5L19 16.5M19 10.5L13 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' : ""}
+        </svg>
+        ${isTaken ? "" : `<span class="seat-num">${code}</span>`}
+      </button>`;
+  }
+
+  // Render TGV-inspired auditorium rows (Row Letter | 2 Seats | Aisle | 4 Center Seats | Aisle | 2 Seats | Row Letter)
   function renderSeatGrid() {
     const grid = document.getElementById("seat-grid");
     const booked = new Set(state.booking.bookedSeats); // Locked seats from DB
     const selected = new Set(state.booking.selectedSeats); // User's current selection
 
+    const availableCount = ROWS.length * COLS.length - booked.size;
+    const meta = document.getElementById("auditorium-meta");
+    if (meta) {
+      meta.textContent = `${availableCount} of ${ROWS.length * COLS.length} seats available`;
+    }
+
     let html = "";
     for (const r of ROWS) {
-      for (const c of COLS) {
-        const code = `${r}${c}`;
-        const isTaken = booked.has(code);
-        const isSel = selected.has(code);
-        html += `<button type="button" class="seat-btn ${isTaken ? "booked" : isSel ? "selected" : ""}" data-seat="${code}" ${isTaken ? "disabled" : ""}>${code}</button>`;
-      }
+      const leftSeats = [1, 2]
+        .map((c) => seatButtonHtml(`${r}${c}`, booked.has(`${r}${c}`), selected.has(`${r}${c}`)))
+        .join("");
+      const centerSeats = [3, 4, 5, 6]
+        .map((c) => seatButtonHtml(`${r}${c}`, booked.has(`${r}${c}`), selected.has(`${r}${c}`)))
+        .join("");
+      const rightSeats = [7, 8]
+        .map((c) => seatButtonHtml(`${r}${c}`, booked.has(`${r}${c}`), selected.has(`${r}${c}`)))
+        .join("");
+
+      html += `
+        <div class="seat-row">
+          <span class="row-label" aria-hidden="true">${r}</span>
+          ${leftSeats}
+          <span class="seat-aisle" aria-hidden="true"></span>
+          ${centerSeats}
+          <span class="seat-aisle" aria-hidden="true"></span>
+          ${rightSeats}
+          <span class="row-label" aria-hidden="true">${r}</span>
+        </div>`;
     }
     grid.innerHTML = html;
 
-    document.getElementById("selected-seats-readout").textContent =
-      state.booking.selectedSeats.length
-        ? state.booking.selectedSeats.join(", ")
-        : "Click seats on the map to select";
+    const readout = document.getElementById("selected-seats-readout");
+    if (state.booking.selectedSeats.length) {
+      readout.innerHTML = `<div class="seat-chip-list">${state.booking.selectedSeats
+        .map(
+          (code) =>
+            `<button type="button" class="seat-chip" data-seat="${code}" title="Remove seat ${code}">${code} ×</button>`
+        )
+        .join("")}</div>`;
+    } else {
+      readout.textContent = "Tap seats on the auditorium map";
+    }
   }
 
   function renderBookingSnacks() {

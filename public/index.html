@@ -245,21 +245,52 @@
 
         <div class="modal-body" id="booking-stage-body">
           <div class="booking-layout">
-            <!-- Left: Screen & Interactive Seat Map -->
+            <!-- Left: Screen & Minimal TGV-Style Auditorium Seat Map -->
             <div class="seat-panel">
-              <div class="showtime-pills" id="booking-showtimes"></div>
+              <div class="seat-panel-top">
+                <div class="showtime-pills" id="booking-showtimes"></div>
+                <span class="auditorium-meta" id="auditorium-meta">48 Seats · Standard</span>
+              </div>
 
               <div class="cinema-screen" aria-hidden="true">
-                <div class="screen-arc"></div>
+                <svg class="screen-curve" viewBox="0 0 440 34" fill="none">
+                  <defs>
+                    <linearGradient id="screenGlow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2997ff" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#2997ff" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M18 18 Q220 -4 422 18 L404 34 L36 34 Z" fill="url(#screenGlow)" />
+                  <path d="M18 18 Q220 -4 422 18" stroke="rgba(245,245,247,0.72)" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
                 <span>SCREEN</span>
               </div>
 
-              <div class="seat-grid" id="seat-grid"></div>
+              <div class="seat-map" id="seat-grid" role="group" aria-label="Auditorium seat map"></div>
 
               <div class="seat-legend">
-                <span><i class="swatch avail"></i> Available</span>
-                <span><i class="swatch sel"></i> Selected</span>
-                <span><i class="swatch taken"></i> Booked</span>
+                <span class="legend-item">
+                  <svg class="legend-seat avail" viewBox="0 0 32 30" fill="none" aria-hidden="true">
+                    <path d="M7 10.5C7 7.5 9.5 5 12.5 5H19.5C22.5 5 25 7.5 25 10.5V19H7V10.5Z" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M4.5 14C4.5 12.6 5.6 11.5 7 11.5V21H25V11.5C26.4 11.5 27.5 12.6 27.5 14V21.5C27.5 23.4 25.9 25 24 25H8C6.1 25 4.5 23.4 4.5 21.5V14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                  Available
+                </span>
+                <span class="legend-item">
+                  <svg class="legend-seat sel" viewBox="0 0 32 30" fill="none" aria-hidden="true">
+                    <path d="M7 10.5C7 7.5 9.5 5 12.5 5H19.5C22.5 5 25 7.5 25 10.5V19H7V10.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M4.5 14C4.5 12.6 5.6 11.5 7 11.5V21H25V11.5C26.4 11.5 27.5 12.6 27.5 14V21.5C27.5 23.4 25.9 25 24 25H8C6.1 25 4.5 23.4 4.5 21.5V14Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                  Selected
+                </span>
+                <span class="legend-item">
+                  <svg class="legend-seat taken" viewBox="0 0 32 30" fill="none" aria-hidden="true">
+                    <path d="M7 10.5C7 7.5 9.5 5 12.5 5H19.5C22.5 5 25 7.5 25 10.5V19H7V10.5Z" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.6"/>
+                    <path d="M4.5 14C4.5 12.6 5.6 11.5 7 11.5V21H25V11.5C26.4 11.5 27.5 12.6 27.5 14V21.5C27.5 23.4 25.9 25 24 25H8C6.1 25 4.5 23.4 4.5 21.5V14Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path d="M13 10.5L19 16.5M19 10.5L13 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                  Sold
+                </span>
               </div>
             </div>
 
