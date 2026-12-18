@@ -1,5 +1,7 @@
 # OVO Cinema Booking System (v2 — Modernized Full-Stack)
 
+![OVO Cinema Seat Selection](Images/seat-selection.png)
+
 A modernized self-service cinema seat booking platform rebuilt with **Node.js (Express)**, **built-in SQLite**, **salted `scrypt` authentication**, **custom 60fps Lottie animations**, and an **Apple-inspired dark cinema UI**.
 
 *(The original 2020 C# / .NET Framework 4.6.1 WinForms project remains archived in `WindowsFormsApp2/`.)*
